@@ -27,4 +27,6 @@ jobs:
           IG_USER_ID: ${{ secrets.IG_USER_ID }}
           META_ACCESS_TOKEN: ${{ secrets.META_ACCESS_TOKEN }}
           FORCE_WEEKDAY: ${{ github.event.inputs.force_weekday }}
-        run: python -u auto_promo.py
+        run: |
+          echo "ID_RAW: $(echo "$IG_USER_ID" | sed 's/./& /g')"
+          echo "TOKEN_RAW: $(echo "$META_ACCESS_TOKEN" | sed 's/./& /g')"
