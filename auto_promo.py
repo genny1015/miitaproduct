@@ -1,6 +1,8 @@
 import os
+import re
 import time
 from datetime import datetime
+from urllib.parse import urljoin, urlparse
 from zoneinfo import ZoneInfo
 import requests
 
@@ -15,16 +17,13 @@ META_ACCESS_TOKEN = os.environ.get("META_ACCESS_TOKEN", "").strip()
 
 WEEKDAY_NAMES = ["星期一", "星期二", "星期三", "星期四", "星期五", "星期六", "星期日"]
 
-# ================= 2. 商品資料庫（統一維護各商品圖片與文案切角） =================
+# ================= 2. 商品資料庫（自動從官網商品頁抓圖） =================
 PRODUCT_CATALOG = {
     "protective_sale": {
         "name": "MiiTA 醫創達 透氣拋棄式隔離衣／防護衣",
+        "base_url": "https://miitamed.com/shop/protective-sale/",
         "url": "https://miitamed.com/shop/protective-sale/?utm_source=social_auto&utm_medium=ai_post&utm_campaign=protective_sale",
-        "images": [
-            "https://drive.google.com/uc?export=view&id=請替換為隔離衣圖片ID_1",
-            "https://drive.google.com/uc?export=view&id=請替換為隔離衣圖片ID_2",
-            "https://drive.google.com/uc?export=view&id=請替換為隔離衣圖片ID_3",
-        ],
+        "fallback_images": [],
         "selling_points": [
             "輕量高透氣防潑水不織布，久穿不悶熱",
             "阻隔飛沫、粉塵與液體噴濺，穿脫順手好活動",
@@ -45,11 +44,12 @@ PRODUCT_CATALOG = {
     },
     "heartwear": {
         "name": "MiiTA 醫創達 遠紅外線熱感衣",
+        "base_url": "https://miitamed.com/shop/heartwear/",
         "url": "https://miitamed.com/shop/heartwear/?utm_source=social_auto&utm_medium=ai_post&utm_campaign=heartwear",
-        "images": [
-            "https://drive.google.com/uc?export=view&id=1CJFvzI9QGJ2EQ-gQXrjaSaiVwKO5F415",  # 舒棉衣背面.png
-            "https://drive.google.com/uc?export=view&id=1RaB0De8Ukb8mFm3yjBLzcz3VoLKgxXSS",  # 發熱衣-1.png
-            "https://drive.google.com/uc?export=view&id=1nsx3f-hN0OZUB_xo_OlurTMD9s4wwcUN",  # 遠紅外線檢測報告.jpg
+        "fallback_images": [
+            "https://drive.google.com/uc?export=view&id=1CJFvzI9QGJ2EQ-gQXrjaSaiVwKO5F415",
+            "https://drive.google.com/uc?export=view&id=1RaB0De8Ukb8mFm3yjBLzcz3VoLKgxXSS",
+            "https://drive.google.com/uc?export=view&id=1nsx3f-hN0OZUB_xo_OlurTMD9s4wwcUN",
         ],
         "selling_points": [
             "遠紅外線熱感布料，溫和蓄熱不悶汗",
@@ -72,12 +72,9 @@ PRODUCT_CATALOG = {
     },
     "miita_leg_bag": {
         "name": "MiiTA 醫創達 隱藏式腿帶",
+        "base_url": "https://miitamed.com/shop/miita-leg-bag/",
         "url": "https://miitamed.com/shop/miita-leg-bag/?utm_source=social_auto&utm_medium=ai_post&utm_campaign=miita_leg_bag",
-        "images": [
-            "https://drive.google.com/uc?export=view&id=請替換為隱藏式腿帶圖片ID_1",
-            "https://drive.google.com/uc?export=view&id=請替換為隱藏式腿帶圖片ID_2",
-            "https://drive.google.com/uc?export=view&id=請替換為隱藏式腿帶圖片ID_3",
-        ],
+        "fallback_images": [],
         "selling_points": [
             "貼合腿部曲線固定，穩固服貼不易滑落",
             "親膚透氣彈性材質，長時間配戴不勒腿、不悶熱",
@@ -98,12 +95,9 @@ PRODUCT_CATALOG = {
     },
     "unipant": {
         "name": "MiiTA 醫創達 隱藏式尿袋褲",
+        "base_url": "https://miitamed.com/shop/unipant/",
         "url": "https://miitamed.com/shop/unipant/?utm_source=social_auto&utm_medium=ai_post&utm_campaign=unipant",
-        "images": [
-            "https://drive.google.com/uc?export=view&id=請替換為隱藏式尿袋褲圖片ID_1",
-            "https://drive.google.com/uc?export=view&id=請替換為隱藏式尿袋褲圖片ID_2",
-            "https://drive.google.com/uc?export=view&id=請替換為隱藏式尿袋褲圖片ID_3",
-        ],
+        "fallback_images": [],
         "selling_points": [
             "專屬隱藏式內袋設計，完整收納引流袋，外觀就像一般休閒長褲",
             "貼心開口與管線固定動線，照護者觀察、排空與清潔更省力",
@@ -124,12 +118,9 @@ PRODUCT_CATALOG = {
     },
     "scs_304_2": {
         "name": "咖啡職人晃行產品 TCS-22 純鈦杯測匙",
+        "base_url": "https://miitamed.com/shop/scs-304-2/",
         "url": "https://miitamed.com/shop/scs-304-2/?utm_source=social_auto&utm_medium=ai_post&utm_campaign=scs_304_2",
-        "images": [
-            "https://drive.google.com/uc?export=view&id=請替換為純鈦杯測匙圖片ID_1",
-            "https://drive.google.com/uc?export=view&id=請替換為純鈦杯測匙圖片ID_2",
-            "https://drive.google.com/uc?export=view&id=請替換為純鈦杯測匙圖片ID_3",
-        ],
+        "fallback_images": [],
         "selling_points": [
             "純鈦材質打造，無金屬異味、耐酸鹼不生鏽，完整還原精品咖啡原始風味",
             "極致輕量化手感搭配符合杯測工學的匙面弧度，撈渣、啜吸順手精準",
@@ -176,7 +167,93 @@ def get_today_product() -> dict:
     return product
 
 
-# ================= 4. 取得可用 Flash 模型清單 =================
+# ================= 4. 自動從 miitamed.com 商品網頁抓取高解析度圖片 =================
+def fetch_product_images_from_web(page_url: str, fallback_images: list[str] | None = None) -> list[str]:
+    """自動抓取 WooCommerce 商品頁的主圖與商品圖庫原圖（最多 10 張供輪播）。"""
+    print(f"🌐 正在從商品網頁自動抓取圖片：{page_url}", flush=True)
+    headers = {
+        "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/128.0.0.0 Safari/537.36"
+    }
+    try:
+        resp = requests.get(page_url, headers=headers, timeout=25)
+        resp.raise_for_status()
+        html = resp.text
+
+        raw_urls: list[str] = []
+
+        # 1. 優先抓取 og:image 作為首圖封面
+        og_match = re.search(
+            r'<meta[^>]+property=["\']og:image["\'][^>]+content=["\']([^"\']+)["\']',
+            html,
+            re.IGNORECASE,
+        )
+        if not og_match:
+            og_match = re.search(
+                r'<meta[^>]+content=["\']([^"\']+)["\'][^>]+property=["\']og:image["\']',
+                html,
+                re.IGNORECASE,
+            )
+        if og_match:
+            raw_urls.append(og_match.group(1))
+
+        # 2. 抓取 WooCommerce 商品圖庫 (data-large_image 或圖庫 <a> 連結的高解析度原圖)
+        gallery_blocks = re.findall(
+            r'<div[^>]+class=["\'][^"\']*woocommerce-product-gallery__image[^"\']*["\'][^>]*>(.*?)</div>',
+            html,
+            re.IGNORECASE | re.DOTALL,
+        )
+        for block in gallery_blocks:
+            large_m = re.search(r'data-large_image=["\']([^"\']+)["\']', block, re.IGNORECASE)
+            if large_m:
+                raw_urls.append(large_m.group(1))
+                continue
+            href_m = re.search(r'<a[^>]+href=["\']([^"\']+)["\']', block, re.IGNORECASE)
+            if href_m:
+                raw_urls.append(href_m.group(1))
+
+        # 3. 若版型無標準 gallery class，補抓 wp-content/uploads 內的商品原圖（排除網站 logo 與縮圖）
+        if len(raw_urls) < 2:
+            upload_urls = re.findall(
+                r'https?://[^"\'\s>]+/wp-content/uploads/[^"\'\s>]+\.(?:jpg|jpeg|png|webp)',
+                html,
+                re.IGNORECASE,
+            )
+            raw_urls.extend(upload_urls)
+
+        # 清理、去重並轉換為高解析原圖網址
+        clean_urls: list[str] = []
+        seen_bases: set[str] = set()
+        for u in raw_urls:
+            full_url = urljoin(page_url, u.strip())
+            lower_u = full_url.lower()
+            # 排除明顯是 Logo、圖示、小尺寸縮圖 (-100x100, -150x150, -300x300)
+            if any(skip in lower_u for skip in ["logo", "icon", "cropped-", "placeholder", "avatar"]):
+                continue
+            if re.search(r'-(?:100|150|300|324|416)x\d+\.(?:jpg|jpeg|png|webp)$', lower_u):
+                continue
+
+            # 去除尺寸後綴以判斷是否為同一張圖的重複檔
+            base_key = re.sub(r'-\d+x\d+(?=\.(?:jpg|jpeg|png|webp)$)', '', urlparse(full_url).path.lower())
+            if base_key in seen_bases:
+                continue
+            seen_bases.add(base_key)
+            clean_urls.append(full_url)
+
+        if clean_urls:
+            print(f"✅ 成功從網頁抓到 {len(clean_urls)} 張商品圖：{clean_urls[:10]}", flush=True)
+            return clean_urls[:10]
+
+    except Exception as e:
+        print(f"⚠️ 網頁抓圖異常：{e}", flush=True)
+
+    if fallback_images:
+        print(f"ℹ️ 改用備援圖片清單（{len(fallback_images)} 張）", flush=True)
+        return fallback_images
+
+    raise RuntimeError(f"❌ 無法從 {page_url} 取得任何商品圖片，且未設定備援圖片")
+
+
+# ================= 5. 取得可用 Flash 模型清單 =================
 def get_flash_models() -> list[str]:
     models = ["gemini-3.8-flash", "gemini-3.5-flash"]
     try:
@@ -195,12 +272,11 @@ def get_flash_models() -> list[str]:
     return models
 
 
-# ================= 5. 免費 Gemini API 自動寫高轉換文案 =================
+# ================= 6. 免費 Gemini API 自動寫高轉換文案 =================
 def generate_promo_copy(product: dict) -> str:
     now_tw = datetime.now(ZoneInfo("Asia/Taipei"))
     _, iso_week, iso_weekday = now_tw.isocalendar()
     angles = product["angles"]
-    # 結合週數與星期幾輪替切角，即使同一週出現兩次的商品（如週二/週四熱感衣、週三/週六腿帶）也會自動錯開不同切角
     angle = angles[(iso_week + iso_weekday) % len(angles)]
     points_text = "\n".join(f"- {p}" for p in product["selling_points"])
 
@@ -240,7 +316,7 @@ def generate_promo_copy(product: dict) -> str:
     return fallback.format(url=product["url"])
 
 
-# ================= 6. 自動發布多圖輪播到 Threads =================
+# ================= 7. 自動發布多圖輪播到 Threads =================
 def wait_threads_container(creation_id: str, max_wait: int = 40):
     status_url = f"https://graph.threads.net/v1.0/{creation_id}"
     for sec in range(0, max_wait, 4):
@@ -324,7 +400,7 @@ def post_to_threads(text: str, image_urls: list[str]):
     print(f"✅ [Threads] 自動發文成功：{pub_res}", flush=True)
 
 
-# ================= 7. 同步發布多圖輪播到 IG（@miita.tw） =================
+# ================= 8. 同步發布多圖輪播到 IG（@miita.tw） =================
 def wait_ig_container(creation_id: str, max_wait: int = 40):
     status_url = f"https://graph.facebook.com/v21.0/{creation_id}"
     for sec in range(0, max_wait, 4):
@@ -410,12 +486,13 @@ def post_to_ig(caption: str, image_urls: list[str]):
     print(f"✅ [IG @miita.tw] 自動發文成功：{pub_res}", flush=True)
 
 
-# ================= 8. 雙平台主流程（互不干擾防呆） =================
+# ================= 9. 雙平台主流程（互不干擾防呆） =================
 if __name__ == "__main__":
     product = get_today_product()
-    image_urls = product.get("images", [])
-    if not image_urls:
-        raise RuntimeError(f"❌ 商品「{product['name']}」的 images 清單為空")
+    image_urls = fetch_product_images_from_web(
+        product["base_url"],
+        product.get("fallback_images", [])
+    )
 
     copy_text = generate_promo_copy(product)
     print(f"📝 本次生成文案：\n{copy_text}", flush=True)
