@@ -121,7 +121,7 @@ PRODUCT_CATALOG = {
         "name": "咖啡職人晃行產品 TCS-22 純鈦杯測匙",
         "url": "https://miitamed.com/shop/scs-304-2/?utm_source=social_auto&utm_medium=ai_post&utm_campaign=scs_304_2",
         "images": [
-            # TODO: 填入純鈦杯測匙公開圖片網址或 Google Drive 直連格式
+            "https://miitamed.com/wp-content/uploads/product_l_1447756-1.jpg",
         ],
         "selling_points": [
             "純鈦材質打造，無金屬異味、耐酸鹼不生鏽，完整還原精品咖啡原始風味",
