@@ -22,7 +22,7 @@ PRODUCT_CATALOG = {
         "name": "MiiTA 醫創達 透氣拋棄式隔離衣／防護衣",
         "url": "https://miitamed.com/shop/protective-sale/?utm_source=social_auto&utm_medium=ai_post&utm_campaign=protective_sale",
         "images": [
-            # TODO: 填入隔離衣公開圖片網址或 Google Drive 直連格式 https://drive.google.com/uc?export=view&id=檔案ID
+            "https://miitamed.com/wp-content/uploads/9a4d7199-3c84-4cb5-b2b0-37ee7bbb629c.png",
         ],
         "selling_points": [
             "輕量高透氣防潑水不織布，久穿不悶熱",
@@ -73,7 +73,7 @@ PRODUCT_CATALOG = {
         "name": "MiiTA 醫創達 隱藏式腿帶",
         "url": "https://miitamed.com/shop/miita-leg-bag/?utm_source=social_auto&utm_medium=ai_post&utm_campaign=miita_leg_bag",
         "images": [
-            # TODO: 填入隱藏式腿帶公開圖片網址或 Google Drive 直連格式
+            "https://miitamed.com/wp-content/uploads/04-1.jpg",
         ],
         "selling_points": [
             "貼合腿部曲線固定，穩固服貼不易滑落",
@@ -97,7 +97,7 @@ PRODUCT_CATALOG = {
         "name": "MiiTA 醫創達 隱藏式尿袋褲",
         "url": "https://miitamed.com/shop/unipant/?utm_source=social_auto&utm_medium=ai_post&utm_campaign=unipant",
         "images": [
-            # TODO: 填入隱藏式尿袋褲公開圖片網址或 Google Drive 直連格式
+            "https://miitamed.com/wp-content/uploads/%E8%85%BF%E5%B8%B6-%E9%9A%B1%E8%97%8F%E5%BC%8F%E5%B0%BF%E8%A2%8B%E8%A4%B2%E4%B8%BB%E9%A0%81-scaled.jpeg",
         ],
         "selling_points": [
             "專屬隱藏式內袋設計，完整收納引流袋，外觀就像一般休閒長褲",
