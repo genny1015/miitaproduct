@@ -1,4 +1,5 @@
 import os
+import json
 import time
 from datetime import datetime
 from zoneinfo import ZoneInfo
@@ -15,8 +16,7 @@ META_ACCESS_TOKEN = os.environ.get("META_ACCESS_TOKEN", "").strip()
 
 WEEKDAY_NAMES = ["星期一", "星期二", "星期三", "星期四", "星期五", "星期六", "星期日"]
 
-# ================= 2. 商品資料庫（固定圖片清單，不依賴外部爬蟲連線） =================
-# 說明：每款放 2~10 張同比例圖片即為多圖輪播；放 1 張則為單圖；留空 [] 則略過該次發文不中斷排程。
+# ================= 2. 商品資料庫 =================
 PRODUCT_CATALOG = {
     "protective_sale": {
         "name": "MiiTA 醫創達 透氣拋棄式隔離衣／防護衣",
@@ -24,6 +24,8 @@ PRODUCT_CATALOG = {
         "images": [
             "https://miitamed.com/wp-content/uploads/9a4d7199-3c84-4cb5-b2b0-37ee7bbb629c.png",
         ],
+        "target_audience": "醫院陪病家屬、長照探視者、長途搭機旅客、診所與照護機構採購",
+        "search_tags": ["#陪病日常", "#居家照護", "#長照資源", "#防護衣", "#出國必備"],
         "selling_points": [
             "輕量高透氣防潑水不織布，久穿不悶熱",
             "阻隔飛沫、粉塵與液體噴濺，穿脫順手好活動",
@@ -34,12 +36,12 @@ PRODUCT_CATALOG = {
             "搭長途飛機或密閉大眾運輸最怕交叉感染，單件獨立包裝放隨身包不佔位，用完即丟方便衛生",
             "傳統塑膠防護衣悶熱到像穿雨衣、流滿身汗，改穿高透氣不織布隔離衣，久穿依然乾爽好活動",
         ],
-        "role_prompt": "你是一位台灣醫療照護與機能服飾品牌行銷企劃，請為「MiiTA 醫創達 透氣拋棄式隔離衣／防護衣」寫一篇能讓人想滑動看圖並點擊下單或詢價的社群輪播貼文。",
+        "role_prompt": "你是一位台灣醫療照護與機能服飾品牌行銷企劃，請為「MiiTA 醫創達 透氣拋棄式隔離衣／防護衣」寫一篇能打動陪病家屬與採購人員的社群貼文。",
         "opening_rule": "1. 開頭第一句直接戳中「陪病、搭機怕感染」或「傳統防護衣悶熱不透氣」的痛點，吸引人停下來看。",
-        "middle_rule": "2. 中間自然帶出 MiiTA 隔離衣／防護衣「透氣不悶汗、防潑水阻隔、好穿脫」的優勢，用詞務實合規，絕不誇大醫療療效（勿寫 100% 殺菌或完全防病毒）。",
+        "middle_rule": "2. 中間自然帶出 MiiTA 隔離衣「透氣不悶汗、防潑水阻隔、單件獨立包裝好攜帶」的優勢，用詞務實合規，絕不誇大醫療療效（勿寫 100% 殺菌或完全防病毒）。",
         "fallback_copies": [
-            "進出醫院陪病或搭機出國，穿防護衣最怕悶熱像洗三溫暖嗎？「MiiTA 醫創達 透氣拋棄式隔離衣」採用輕量高透氣防潑水不織布，阻隔飛沫與粉塵同時保持乾爽不悶汗！彈性袖口好穿脫，單件獨立包裝放包包超方便，往左滑看細節，限時優惠中 👉 {url} #MiiTA醫創達 #透氣隔離衣",
-            "醫院探病、長照照護或工作防護，你需要多一層安心屏障！「MiiTA 透氣隔離衣／防護衣」兼顧高防護力與透氣舒適度，不悶熱、不卡手，用完即丟衛生無負擔。現貨優惠供應中，個人居家備用或單位批量採購都適合，立即逛逛 👉 {url} #MiiTA隔離衣 #防護衣推薦",
+            "進出醫院陪病或搭機出國，穿防護衣最怕悶熱像洗三溫暖嗎？「MiiTA 醫創達 透氣拋棄式隔離衣」採用輕量高透氣防潑水不織布，阻隔飛沫與粉塵同時保持乾爽不悶汗。彈性袖口好穿脫，單件獨立包裝放包包超方便，個人備用或單位批量採購都適合 #陪病日常 #居家照護",
+            "醫院探病、長照照護或工作防護，你需要多一層安心屏障。「MiiTA 透氣隔離衣／防護衣」兼顧防護力與透氣舒適度，不悶熱、不卡手，用完即丟衛生無負擔，讓陪病與照護過程更安心 #長照資源 #陪病日常",
         ],
     },
     "heartwear": {
@@ -50,6 +52,8 @@ PRODUCT_CATALOG = {
             "https://drive.google.com/uc?export=view&id=1RaB0De8Ukb8mFm3yjBLzcz3VoLKgxXSS",
             "https://drive.google.com/uc?export=view&id=1nsx3f-hN0OZUB_xo_OlurTMD9s4wwcUN",
         ],
+        "target_audience": "手腳冰冷族、怕冷長輩、淺眠者、機車通勤族",
+        "search_tags": ["#手腳冰冷", "#保暖穿搭", "#發熱衣推薦", "#台灣製造", "#銀髮保暖"],
         "selling_points": [
             "遠紅外線熱感布料，溫和蓄熱不悶汗",
             "台灣製造、男女同款",
@@ -61,12 +65,12 @@ PRODUCT_CATALOG = {
             "一件抵兩件：白天是隱形發熱打底衣，晚上直接當居家放鬆睡眠衣",
             "台灣製造、男女同款，幫另一半或怕冷的家人長輩一起準備，親膚無負擔",
         ],
-        "role_prompt": "你是一位台灣機能服飾品牌行銷企劃，請為「MiiTA 醫創達 遠紅外線熱感衣」寫一篇能讓人想直接點擊下單的社群輪播貼文。",
-        "opening_rule": "1. 開頭第一句直接戳中怕冷或睡不好的痛點（吸引人停下來看）。",
-        "middle_rule": "2. 中間自然帶出這件「遠紅外線熱感衣」為什麼跟一般發熱衣不同（白天打底、晚上可直接當睡衣）。",
+        "role_prompt": "你是一位台灣機能服飾品牌行銷企劃，請為「MiiTA 醫創達 遠紅外線熱感衣」寫一篇能打動怕冷族群與長輩家屬的社群輪播貼文。",
+        "opening_rule": "1. 開頭第一句直接戳中怕冷或手腳冰冷睡不好的痛點（吸引人停下來看）。",
+        "middle_rule": "2. 中間自然帶出這件「遠紅外線熱感衣」為什麼跟一般發熱衣不同（白天打底、晚上可直接當睡衣，台灣製造親膚不悶汗）。",
         "fallback_copies": [
-            "晚上蓋厚被子還是手腳冰冷到睡不著嗎？試試把「MiiTA 遠紅外線熱感衣」直接當暖睡衣穿！台灣製造遠紅外線機能布料，溫和蓄熱、透氣不悶汗，白天當百搭發熱打底、晚上直接穿著睡，一件抵兩件超實穿。男女同款，現在就替自己與家人準備 👉 {url} #MiiTA遠紅外線熱感衣 #台灣製造",
-            "台灣早晚溫差大，穿太厚進室內又悶熱？這件「MiiTA 遠紅外線熱感衣」輕薄親膚不臃腫，靠遠紅外線溫和蓄熱保暖，白天當打底衣俐落有型，回家直接當居家睡眠衣超放鬆！男女同款台灣製造，立即逛逛 👉 {url} #MiiTA遠紅外線熱感衣 #暖睡衣推薦",
+            "晚上蓋厚被子還是手腳冰冷到睡不著嗎？試試把「MiiTA 遠紅外線熱感衣」直接當暖睡衣穿！台灣製造遠紅外線機能布料，溫和蓄熱、透氣不悶汗，白天當百搭發熱打底、晚上直接穿著睡，一件抵兩件超實穿 #手腳冰冷 #發熱衣推薦",
+            "台灣早晚溫差大，穿太厚進室內又悶熱？這件「MiiTA 遠紅外線熱感衣」輕薄親膚不臃腫，靠遠紅外線溫和蓄熱保暖，白天當打底衣俐落有型，回家直接當居家睡眠衣超放鬆，男女同款台灣製造 #保暖穿搭 #台灣製造",
         ],
     },
     "miita_leg_bag": {
@@ -75,6 +79,8 @@ PRODUCT_CATALOG = {
         "images": [
             "https://miitamed.com/wp-content/uploads/04-1.jpg",
         ],
+        "target_audience": "導尿管使用者、術後復健患者、銀髮長輩與居家照顧家屬",
+        "search_tags": ["#居家照護", "#術後照護", "#長照資源", "#銀髮生活", "#無障礙設計"],
         "selling_points": [
             "貼合腿部曲線固定，穩固服貼不易滑落",
             "親膚透氣彈性材質，長時間配戴不勒腿、不悶熱",
@@ -85,12 +91,12 @@ PRODUCT_CATALOG = {
             "一般固定帶容易滑落或勒出紅印，改用親膚高彈力隱藏式腿帶，穩固承重又透氣不悶汗",
             "減輕照顧者與使用者的心理負擔，穿脫調整簡單順手，讓日常外出與復健更有尊嚴",
         ],
-        "role_prompt": "你是一位溫暖專業的台灣銀髮與術後照護品牌企劃，請為「MiiTA 醫創達 隱藏式腿帶」寫一篇貼心、尊重使用者尊嚴且能讓人想了解購買的社群輪播貼文。",
+        "role_prompt": "你是一位溫暖專業的台灣銀髮與術後照護品牌企劃，請為「MiiTA 醫創達 隱藏式腿帶」寫一篇貼心、尊重使用者尊嚴的社群貼文。",
         "opening_rule": "1. 開頭用同理心點出導尿管照護者在「外出散步、就醫」時怕被看見、怕管線拉扯或滑落的不便。",
         "middle_rule": "2. 中間自然介紹「MiiTA 隱藏式腿帶」如何穩固貼合、親膚透氣且能完美隱藏於褲管內，兼顧安全與生活尊嚴。",
         "fallback_copies": [
-            "導尿管照護期間想出門散步或回診，總要提著袋子遮遮掩掩、又怕走路滑落拉扯嗎？「MiiTA 隱藏式腿帶」採用親膚高彈力透氣布料，穩固服貼不勒腿，輕鬆隱藏在長褲內，讓長輩與術後朋友外出活動更有尊嚴與安全感 👉 {url} #MiiTA醫創達 #隱藏式腿帶",
-            "細節貼心一點，照護就輕鬆很多！「MiiTA 醫創達 隱藏式腿帶」專為舒適固定設計，透氣不悶汗、穿脫調整好上手，有效減少晃動拉扯感，日常居家與外出就醫都安心。點進來看看完整尺寸與細節 👉 {url} #術後照護 #銀髮照護好物",
+            "導尿管照護期間想出門散步或回診，總要提著袋子遮遮掩掩、又怕走路滑落拉扯嗎？「MiiTA 隱藏式腿帶」採用親膚高彈力透氣布料，穩固服貼不勒腿，輕鬆隱藏在長褲內，讓長輩與術後朋友外出活動更有尊嚴與安全感 #居家照護 #術後照護",
+            "細節貼心一點，照護就輕鬆很多。「MiiTA 醫創達 隱藏式腿帶」專為舒適固定設計，透氣不悶汗、穿脫調整好上手，有效減少晃動拉扯感，日常居家與外出就醫都安心 #長照資源 #銀髮生活",
         ],
     },
     "unipant": {
@@ -99,6 +105,8 @@ PRODUCT_CATALOG = {
         "images": [
             "https://miitamed.com/wp-content/uploads/%E8%85%BF%E5%B8%B6-%E9%9A%B1%E8%97%8F%E5%BC%8F%E5%B0%BF%E8%A2%8B%E8%A4%B2%E4%B8%BB%E9%A0%81-scaled.jpeg",
         ],
+        "target_audience": "掛尿袋出門的長輩與術後病友、居家照顧家屬、復健科與護理之家",
+        "search_tags": ["#居家照護", "#術後照護", "#長照輔具", "#銀髮穿搭", "#照顧者日常"],
         "selling_points": [
             "專屬隱藏式內袋設計，完整收納引流袋，外觀就像一般休閒長褲",
             "貼心開口與管線固定動線，照護者觀察、排空與清潔更省力",
@@ -109,12 +117,12 @@ PRODUCT_CATALOG = {
             "照顧者每天協助整理管線與排空好費力，專屬隱藏內袋＋順手開口設計，照護更安全省心",
             "醫院回診、復健訓練或公園散步，不用再拿外套或毛巾遮擋，一件褲子直接解決收納與體面需求",
         ],
-        "role_prompt": "你是一位溫暖專業的台灣照護服飾品牌企劃，請為「MiiTA 醫創達 隱藏式尿袋褲」寫一篇有溫度、尊重長輩與病友尊嚴的社群輪播貼文。",
+        "role_prompt": "你是一位溫暖專業的台灣照護服飾品牌企劃，請為「MiiTA 醫創達 隱藏式尿袋褲」寫一篇有溫度、尊重長輩與病友尊嚴的社群貼文。",
         "opening_rule": "1. 開頭點出許多術後病友或長輩因為掛著尿袋，覺得尷尬而足不出戶的心境。",
         "middle_rule": "2. 中間自然介紹「MiiTA 隱藏式尿袋褲」外觀像一般休閒長褲、內建專屬收納與排空動線，讓使用者體面出門、照顧者也更省力。",
         "fallback_copies": [
-            "許多術後朋友或長輩因為掛著引流袋，總覺得尷尬而不敢出門散步嗎？「MiiTA 隱藏式尿袋褲」外觀就像一般舒適休閒褲，內建專屬隱藏收納空間與順手開口，不拉扯、不外露，讓家人體面安心走出戶外 👉 {url} #MiiTA醫創達 #隱藏式尿袋褲",
-            "照顧家人，從一件貼心的褲子開始。「MiiTA 醫創達 隱藏式尿袋褲」兼顧穿著舒適與照護便利，管線妥善固定不晃動，排空觀察也順手，無論醫院回診或日常居家休養都更自在有尊嚴 👉 {url} #照護服飾 #術後照護",
+            "許多術後朋友或長輩因為掛著引流袋，總覺得尷尬而不敢出門散步嗎？「MiiTA 隱藏式尿袋褲」外觀就像一般舒適休閒褲，內建專屬隱藏收納空間與順手開口，不拉扯、不外露，讓家人體面安心走出戶外 #居家照護 #術後照護",
+            "照顧家人，從一件貼心的褲子開始。「MiiTA 醫創達 隱藏式尿袋褲」兼顧穿著舒適與照護便利，管線妥善固定不晃動，排空觀察也順手，無論醫院回診或日常居家休養都更自在有尊嚴 #長照輔具 #照顧者日常",
         ],
     },
     "scs_304_2": {
@@ -123,6 +131,8 @@ PRODUCT_CATALOG = {
         "images": [
             "https://miitamed.com/wp-content/uploads/product_l_1447756-1.jpg",
         ],
+        "target_audience": "精品咖啡師、自家烘豆師、手沖咖啡玩家、咖啡器材控",
+        "search_tags": ["#手沖咖啡", "#精品咖啡", "#咖啡器具", "#咖啡日常", "#杯測"],
         "selling_points": [
             "純鈦材質打造，無金屬異味、耐酸鹼不生鏽，完整還原精品咖啡原始風味",
             "極致輕量化手感搭配符合杯測工學的匙面弧度，撈渣、啜吸順手精準",
@@ -133,18 +143,17 @@ PRODUCT_CATALOG = {
             "連續杯測十幾支豆子手腕容易痠？純鈦材質輕盈順手、匙面弧度好啜吸，職人與咖啡玩家用過就回不去",
             "週日慢下來好好喝杯咖啡！替自己的咖啡器材升級一支耐用、無異味的 TCS-22 純鈦杯測匙",
         ],
-        "role_prompt": "你是一位懂精品咖啡器材的質感生活企劃，請為「咖啡職人晃行產品 TCS-22 純鈦杯測匙」寫一篇有品味、能打動咖啡師與手沖愛好者的社群輪播貼文。",
+        "role_prompt": "你是一位懂精品咖啡器材的質感生活企劃，請為「咖啡職人晃行產品 TCS-22 純鈦杯測匙」寫一篇有品味、能打動咖啡師與手沖愛好者的社群貼文。",
         "opening_rule": "1. 開頭從「品飲精品咖啡最怕金屬味干擾風味」或「週日享受純粹手沖／杯測時光」切入。",
         "middle_rule": "2. 中間自然帶出「TCS-22 純鈦杯測匙」純鈦無異味、輕量順手、耐酸鹼好保養的職人級細節。",
         "fallback_copies": [
-            "品飲精品咖啡時，你是否也曾在意一般金屬湯匙帶來的微妙鐵味？「咖啡職人晃行 TCS-22 純鈦杯測匙」以純鈦材質打造，無金屬異味、耐酸鹼不殘留氣味，完美呈現每一支豆子最真實的風味層次，手感輕盈順手，咖啡迷必收 👉 {url} #純鈦杯測匙 #精品咖啡",
-            "週日咖啡時光，用更純粹的器具對待好豆子 ☕「TCS-22 純鈦杯測匙」兼具極致輕量化手感與精準啜吸弧度，純鈦材質穩定無異味、清洗保養超輕鬆，無論專業杯測或居家手沖試味都超順手 👉 {url} #杯測匙 #咖啡器具",
+            "品飲精品咖啡時，你是否也曾在意一般金屬湯匙帶來的微妙鐵味？「咖啡職人晃行 TCS-22 純鈦杯測匙」以純鈦材質打造，無金屬異味、耐酸鹼不殘留氣味，完美呈現每一支豆子最真實的風味層次，手感輕盈順手，咖啡迷必收 #手沖咖啡 #精品咖啡",
+            "週日咖啡時光，用更純粹的器具對待好豆子 ☕「TCS-22 純鈦杯測匙」兼具極致輕量化手感與精準啜吸弧度，純鈦材質穩定無異味、清洗保養超輕鬆，無論專業杯測或居家手沖試味都超順手 #咖啡器具 #咖啡日常",
         ],
     },
 }
 
 # ================= 3. 一週七天排程對照表 =================
-# 0=星期一, 1=星期二, 2=星期三, 3=星期四, 4=星期五, 5=星期六, 6=星期日
 WEEKDAY_SCHEDULE = {
     0: "protective_sale",  # 星期一：隔離衣／防護衣
     1: "heartwear",        # 星期二：遠紅外線熱感衣
@@ -155,9 +164,11 @@ WEEKDAY_SCHEDULE = {
     6: "scs_304_2",        # 星期日：咖啡職人晃行產品 TCS-22 純鈦杯測匙
 }
 
+# 固定穩定模型清單（避免動態查詢抓到不支援的模型）
+STABLE_MODELS = ["gemini-3.8-flash", "gemini-3.5-flash", "gemini-3.5-flash-lite"]
+
 
 def get_today_product() -> dict:
-    """依台灣時間的星期幾取得對應商品；支援 FORCE_WEEKDAY (0~6) 手動測試指定星期。"""
     now_tw = datetime.now(ZoneInfo("Asia/Taipei"))
     force_day = os.environ.get("FORCE_WEEKDAY", "").strip()
     weekday = int(force_day) if force_day != "" else now_tw.weekday()
@@ -169,70 +180,58 @@ def get_today_product() -> dict:
     return product
 
 
-# ================= 4. 取得可用 Flash 模型清單 =================
-def get_flash_models() -> list[str]:
-    models = ["gemini-3.8-flash", "gemini-3.5-flash"]
-    try:
-        r = requests.get(
-            f"https://generativelanguage.googleapis.com/v1beta/models?key={GEMINI_API_KEY}",
-            timeout=15
-        ).json()
-        for m in r.get("models", []):
-            name = m.get("name", "").replace("models/", "")
-            methods = m.get("supportedGenerationMethods", [])
-            if "generateContent" in methods and "flash" in name and "lite" not in name and "tts" not in name and "image" not in name:
-                if name not in models:
-                    models.append(name)
-    except Exception as e:
-        print(f"⚠️ 取得模型清單略過：{e}", flush=True)
-    return models
-
-
-# ================= 5. 免費 Gemini API 自動寫高轉換文案 =================
-def generate_promo_copy(product: dict) -> str:
+# ================= 4. 生成「主貼文（無連結高觸及）」＋「第一則留言（直購連結）」 =================
+def generate_promo_copy(product: dict) -> tuple[str, str]:
     now_tw = datetime.now(ZoneInfo("Asia/Taipei"))
     _, iso_week, iso_weekday = now_tw.isocalendar()
     angles = product["angles"]
     angle = angles[(iso_week + iso_weekday) % len(angles)]
     points_text = "\n".join(f"- {p}" for p in product["selling_points"])
+    tags_text = "、".join(product["search_tags"])
 
     prompt = f"""
 {product["role_prompt"]}
 
+【目標受眾】：{product["target_audience"]}
 【本次主打切角】：{angle}
 【產品核心賣點】：
 {points_text}
 
-【撰寫規則】：
+【撰寫規則（請嚴格遵守）】：
 {product["opening_rule"]}
 {product["middle_rule"]}
-3. 結尾放上明確行動呼籲與商品網址：{product["url"]}
-4. 字數控制在 130~180 字，台灣自然口語、有說服力，文末加 2 個相關 hashtag 即可。不要輸出任何前言或標題，直接給貼文內容。
+3. 「絕對不要」在主貼文中放任何網址或 http 連結（連結會放在第一則留言，避免社群演算法降觸及）。
+4. 結尾用一句自然問句引導目標受眾留言互動，並從【{tags_text}】中挑選 2 個最精準的標籤放在文末。
+5. 字數控制在 130~190 個繁體中文字，台灣自然口語、溫暖真誠。不要輸出任何前言或標題，直接給主貼文內容。
 """
-    for model in get_flash_models():
+    reply_text = f"想看「{product['name']}」的完整尺寸、規格與現貨優惠，可以直接點這裡了解（機構／團購批量需求也歡迎官網洽詢）👇\n{product['url']}"
+
+    for model in STABLE_MODELS:
         print(f"⏳ 正在呼叫 Gemini ({model})...", flush=True)
         url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent?key={GEMINI_API_KEY}"
         payload = {
             "contents": [{"parts": [{"text": prompt}]}],
-            "generationConfig": {"thinkingConfig": {"thinkingBudget": 0}}
+            "generationConfig": {"temperature": 0.85}
         }
         try:
-            resp = requests.post(url, json=payload, timeout=60).json()
+            resp = requests.post(url, json=payload, timeout=90).json()
         except Exception as e:
             print(f"⚠️ {model} 連線異常：{e}", flush=True)
             continue
 
         if "candidates" in resp:
-            print(f"✅ 文案生成成功（{model}）", flush=True)
-            return resp["candidates"][0]["content"]["parts"][0]["text"].strip()
+            main_text = resp["candidates"][0]["content"]["parts"][0]["text"].strip()
+            if main_text:
+                print(f"✅ 文案生成成功（{model}）", flush=True)
+                return main_text, reply_text
         print(f"⚠️ {model} 略過：{resp.get('error', {}).get('message', resp)}", flush=True)
 
-    print("ℹ️ Gemini 暫時忙碌，啟用高轉換備用文案確保準時發文。", flush=True)
+    print("ℹ️ Gemini 暫時忙碌，啟用無連結高觸及備用文案。", flush=True)
     fallback = product["fallback_copies"][(iso_week + iso_weekday) % len(product["fallback_copies"])]
-    return fallback.format(url=product["url"])
+    return fallback, reply_text
 
 
-# ================= 6. 自動發布多圖輪播到 Threads =================
+# ================= 5. 自動發布到 Threads（主貼文無連結 ＋ 第一則留言放直購網址） =================
 def wait_threads_container(creation_id: str, max_wait: int = 40):
     status_url = f"https://graph.threads.net/v1.0/{creation_id}"
     for sec in range(0, max_wait, 4):
@@ -251,7 +250,7 @@ def wait_threads_container(creation_id: str, max_wait: int = 40):
     raise RuntimeError("❌ Threads 處理超過 40 秒未完成")
 
 
-def post_to_threads(text: str, image_urls: list[str]):
+def post_to_threads(main_text: str, reply_text: str, image_urls: list[str]):
     create_url = f"https://graph.threads.net/v1.0/{THREADS_USER_ID}/threads"
     imgs = image_urls[:10]
 
@@ -281,7 +280,7 @@ def post_to_threads(text: str, image_urls: list[str]):
             data={
                 "media_type": "CAROUSEL",
                 "children": ",".join(children_ids),
-                "text": text,
+                "text": main_text,
                 "access_token": THREADS_ACCESS_TOKEN
             },
             timeout=30
@@ -293,7 +292,7 @@ def post_to_threads(text: str, image_urls: list[str]):
             data={
                 "media_type": "IMAGE",
                 "image_url": imgs[0],
-                "text": text,
+                "text": main_text,
                 "access_token": THREADS_ACCESS_TOKEN
             },
             timeout=30
@@ -311,12 +310,35 @@ def post_to_threads(text: str, image_urls: list[str]):
         data={"creation_id": creation_id, "access_token": THREADS_ACCESS_TOKEN},
         timeout=30
     ).json()
-    if "id" not in pub_res:
+    main_post_id = pub_res.get("id")
+    if not main_post_id:
         raise RuntimeError(f"❌ [Threads] 發布失敗：{pub_res}")
-    print(f"✅ [Threads] 自動發文成功：{pub_res}", flush=True)
+    print(f"✅ [Threads] 主貼文發布成功：{main_post_id}", flush=True)
+
+    # 接著把直購連結發在第一則留言，既不傷演算法觸及，又能讓有興趣的買家直接點擊購買
+    time.sleep(5)
+    c2 = requests.post(
+        create_url,
+        data={
+            "media_type": "TEXT",
+            "text": reply_text,
+            "reply_to_id": main_post_id,
+            "access_token": THREADS_ACCESS_TOKEN
+        },
+        timeout=20
+    ).json()
+    reply_cid = c2.get("id")
+    if reply_cid:
+        time.sleep(3)
+        p2 = requests.post(
+            pub_url,
+            data={"creation_id": reply_cid, "access_token": THREADS_ACCESS_TOKEN},
+            timeout=20
+        ).json()
+        print(f"✅ [Threads] 第一則購買連結留言發布成功：{p2.get('id')}", flush=True)
 
 
-# ================= 7. 同步發布多圖輪播到 IG（@miita.tw） =================
+# ================= 6. 同步發布多圖輪播到 IG（@miita.tw） =================
 def wait_ig_container(creation_id: str, max_wait: int = 40):
     status_url = f"https://graph.facebook.com/v21.0/{creation_id}"
     for sec in range(0, max_wait, 4):
@@ -402,7 +424,7 @@ def post_to_ig(caption: str, image_urls: list[str]):
     print(f"✅ [IG @miita.tw] 自動發文成功：{pub_res}", flush=True)
 
 
-# ================= 8. 雙平台主流程（互不干擾防呆） =================
+# ================= 7. 雙平台主流程 =================
 if __name__ == "__main__":
     product = get_today_product()
     image_urls = [u.strip() for u in product.get("images", []) if u and u.strip()]
@@ -411,21 +433,21 @@ if __name__ == "__main__":
         print(f"⚠️ 商品「{product['name']}」尚未設定圖片網址，本次略過發文，不中斷排程。", flush=True)
         raise SystemExit(0)
 
-    copy_text = generate_promo_copy(product)
-    print(f"📝 本次生成文案：\n{copy_text}", flush=True)
+    main_text, reply_text = generate_promo_copy(product)
+    print(f"📝 本次生成主貼文：\n{main_text}\n------------------", flush=True)
 
     errors = []
 
-    # 1. 發布到 Threads（保留完整可點擊商品網址）
+    # 1. 發布到 Threads（主貼文無連結高觸及 ＋ 第一則留言放直購網址）
     try:
-        post_to_threads(copy_text, image_urls)
+        post_to_threads(main_text, reply_text, image_urls)
     except Exception as e:
         print(e, flush=True)
         errors.append(str(e))
 
-    # 2. 同步發布到 IG（@miita.tw，把無法點擊的長網址替換為引導點擊主頁連結）
+    # 2. 同步發布到 IG（@miita.tw，引導點擊主頁連結或留言洽詢）
     try:
-        ig_caption = copy_text.replace(product["url"], "點擊 @miita.tw 主頁連結立即逛逛 👆")
+        ig_caption = f"{main_text}\n\n—\n想了解完整尺寸與現貨優惠，請點擊 @miita.tw 主頁簡介連結逛逛（機構／團購批量採購也歡迎私訊洽詢）👆"
         post_to_ig(ig_caption, image_urls)
     except Exception as e:
         print(e, flush=True)
