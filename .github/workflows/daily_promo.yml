@@ -1,9 +1,14 @@
-name: Auto Promo MiiTA Heartwear
+name: Auto Promo MiiTA Weekly Products
 
 on:
   schedule:
     - cron: '0 12 * * *'  # 每天台灣時間晚上 20:00 自動執行
   workflow_dispatch:      # 允許隨時手動按按鈕測試
+    inputs:
+      force_weekday:
+        description: '手動測試指定星期幾 (0=週一防護衣, 1=週二熱感衣, 2=週三腿帶, 3=週四熱感衣, 4=週五尿袋褲, 5=週六腿帶, 6=週日杯測匙, 留空=依今天星期幾)'
+        required: false
+        default: ''
 
 jobs:
   publish:
@@ -21,5 +26,5 @@ jobs:
           THREADS_ACCESS_TOKEN: ${{ secrets.THREADS_ACCESS_TOKEN }}
           IG_USER_ID: ${{ secrets.IG_USER_ID }}
           META_ACCESS_TOKEN: ${{ secrets.META_ACCESS_TOKEN }}
-          PRODUCT_IMAGE_URL: ${{ secrets.PRODUCT_IMAGE_URL }}
+          FORCE_WEEKDAY: ${{ github.event.inputs.force_weekday }}
         run: python -u auto_promo.py
