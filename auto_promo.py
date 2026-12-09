@@ -78,7 +78,10 @@ PRODUCT_CATALOG = {
         "name": "MiiTA 醫創達 隱藏式腿帶",
         "url": "https://miitamed.com/shop/miita-leg-bag/?utm_source=social_auto&utm_medium=ai_post&utm_campaign=miita_leg_bag",
         "images": [
-            "https://miitamed.com/wp-content/uploads/04-1.jpg",
+            "https://miitamed.com/wp-content/uploads/%E8%85%BF%E5%B8%B6-1.jpeg",
+            "https://miitamed.com/wp-content/uploads/b38cd8ef8300450b8c21fef1bae4e57f.jpeg",
+            "https://miitamed.com/wp-content/uploads/2967f73b2358095b3bec1bd8456661c0.jpeg",
+            "https://miitamed.com/wp-content/uploads/42ffd2a40d17ecd02658181d27468fb7.jpeg",
         ],
         "target_audience": "導尿管使用者、術後復健患者、銀髮長輩與居家照顧家屬",
         "search_tags": ["#居家照護", "#術後照護", "#長照資源", "#銀髮生活", "#無障礙設計"],
