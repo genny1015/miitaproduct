@@ -48,9 +48,10 @@ PRODUCT_CATALOG = {
         "name": "MiiTA 醫創達 遠紅外線熱感衣",
         "url": "https://miitamed.com/shop/heartwear/?utm_source=social_auto&utm_medium=ai_post&utm_campaign=heartwear",
         "images": [
-            "https://drive.google.com/uc?export=view&id=1CJFvzI9QGJ2EQ-gQXrjaSaiVwKO5F415",
-            "https://drive.google.com/uc?export=view&id=1RaB0De8Ukb8mFm3yjBLzcz3VoLKgxXSS",
-            "https://drive.google.com/uc?export=view&id=1nsx3f-hN0OZUB_xo_OlurTMD9s4wwcUN",
+            "https://miitamed.com/wp-content/uploads/%E8%88%92%E6%A3%89%E8%A1%A3%E6%AD%A3%E9%9D%A22-scaled.jpg",
+            "https://miitamed.com/wp-content/uploads/%E8%88%92%E6%A3%89%E8%A1%A3%E8%83%8C%E9%9D%A2.png",
+            "https://miitamed.com/wp-content/uploads/%E6%88%AA%E5%9C%96-2026-01-28-%E4%B8%8B%E5%8D%884.00.17.png",
+            "https://miitamed.com/wp-content/uploads/%E7%99%BC%E7%86%B1%E8%A1%A3.png",
         ],
         "target_audience": "手腳冰冷族、怕冷長輩、淺眠者、機車通勤族",
         "search_tags": ["#手腳冰冷", "#保暖穿搭", "#發熱衣推薦", "#台灣製造", "#銀髮保暖"],
@@ -164,8 +165,21 @@ WEEKDAY_SCHEDULE = {
     6: "scs_304_2",        # 星期日：咖啡職人晃行產品 TCS-22 純鈦杯測匙
 }
 
-# 固定穩定模型清單（避免動態查詢抓到不支援的模型）
-STABLE_MODELS = ["gemini-3.8-flash", "gemini-3.5-flash", "gemini-3.5-flash-lite"]
+STABLE_MODELS = ["gemini-2.5-flash", "gemini-2.5-flash-lite"]
+
+
+def check_tokens_health():
+    """檢查 Threads Token 是否即將到期（60天效期），於日誌發出提醒"""
+    try:
+        res = requests.get(
+            "https://graph.threads.net/v1.0/me",
+            params={"fields": "id,username", "access_token": THREADS_ACCESS_TOKEN},
+            timeout=15
+        ).json()
+        if "error" in res:
+            print(f"🚨 [警告] Threads Token 可能已過期或異常：{res['error'].get('message')}", flush=True)
+    except Exception:
+        pass
 
 
 def get_today_product() -> dict:
@@ -372,6 +386,7 @@ def post_to_ig(caption: str, image_urls: list[str]):
             item_res = requests.post(
                 create_url,
                 data={
+                    "media_type": "IMAGE",
                     "image_url": url,
                     "is_carousel_item": "true",
                     "access_token": META_ACCESS_TOKEN
@@ -426,6 +441,7 @@ def post_to_ig(caption: str, image_urls: list[str]):
 
 # ================= 7. 雙平台主流程 =================
 if __name__ == "__main__":
+    check_tokens_health()
     product = get_today_product()
     image_urls = [u.strip() for u in product.get("images", []) if u and u.strip()]
 
