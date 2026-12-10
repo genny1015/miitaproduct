@@ -74,6 +74,36 @@ PRODUCT_CATALOG = {
             "台灣早晚溫差大，穿太厚進室內又悶熱？這件「MiiTA 遠紅外線熱感衣」輕薄親膚不臃腫，靠遠紅外線溫和蓄熱保暖，白天當打底衣俐落有型，回家直接當居家睡眠衣超放鬆，男女同款台灣製造 #保暖穿搭 #台灣製造",
         ],
     },
+    "emf_vest": {
+        "name": "MiiTA 日本研發設計 電磁波防護背心",
+        "url": "https://core.newebpay.com/EPG/miita/Epioi4",
+        "images": [
+            "https://miitamed.com/wp-content/uploads/2020/02/千鳥紋大圖.jpg",
+            "https://miitamed.com/wp-content/uploads/Gemini_Generated_Image_38y5ti38y5ti38y5.jpeg",
+            "https://miitamed.com/wp-content/uploads/Gemini_Generated_Image_fht2uffht2uffht2-1.jpeg",
+            "https://miitamed.com/wp-content/uploads/Gemini_Generated_Image_fht2uffht2uffht2.jpeg",
+            "https://miitamed.com/wp-content/uploads/Gemini_Generated_Image_51d7i751d7i751d7.jpeg",
+        ],
+        "target_audience": "孕期與備孕媽咪、長時間使用電腦的上班族、廚房家電料理族群",
+        "search_tags": ["#孕期日常", "#生活保健", "#居家好物", "#上班族日常", "#日系穿搭"],
+        "selling_points": [
+            "布料通過工研院檢測，具 43dB（約 99%）屏蔽效能，針對胸腹核心覆蓋區域降低正面電磁波暴露量",
+            "日系無袖背心剪裁＋黑色滾邊、背後雙釦與前片雙口袋，居家下廚或辦公穿搭自然不突兀",
+            "無色無味無化學添加、可中性洗劑柔洗；現貨：經典灰黑千鳥格紋(M)、活力紅藍格紋(L)、典雅深藍綠格紋(M)（知性灰白直條紋缺貨）",
+        ],
+        "angles": [
+            "懷孕期間或每天長時間對著電腦、Wi-Fi 與手機，把經過工研院檢測的防護背心穿在胸腹核心，多一層穩定的日常物理阻隔",
+            "下廚常使用電磁爐、微波爐等廚房家電，日系無袖罩衫版型隨手套上不悶熱，前片雙口袋放計時器或手機也很順手",
+            "電磁波在空間中具有折射與繞射特性，穿戴式防護衣雖無法做到完全零死角，但搭配保持適當家電距離，能有效降低正面暴露量",
+        ],
+        "role_prompt": "你是一位客觀、誠實、不誇大的台灣健康與機能服飾品牌企劃，請為「MiiTA 日本研發設計 電磁波防護背心」寫一篇知識型兼具日常推薦的社群貼文。",
+        "opening_rule": "1. 開頭第一句從孕期、長時間打電腦或下廚使用廚房家電的日常場景切入，語氣誠實溫暖。",
+        "middle_rule": "2. 中間自然帶出布料通過工研院檢測 43dB（約 99%）、無化學添加與現貨花色尺寸（灰黑千鳥格紋 M、紅藍格紋 L、深藍綠格紋 M），並客觀說明物理防護原理與搭配距離使用，絕不宣稱 100% 完全隔絕或誇大療效。",
+        "fallback_copies": [
+            "懷孕後或每天長時間對著電腦、手機與廚房家電，總想幫身體多加一層安心防護嗎？「MiiTA 日本研發設計 電磁波防護背心」布料通過工研院檢測（43dB / 約 99% 屏蔽效能），無色無味無化學添加，日系背心剪裁日常穿也不突兀。現貨提供灰黑千鳥格紋(M)、紅藍格紋(L)、深藍綠格紋(M) #孕期日常 #生活保健",
+            "電磁波在空間中會折射與繞射，防護衣雖無法做到完全零死角，但把通過檢測的屏蔽布料穿在胸腹核心，再搭配保持適當家電距離，就能有效降低正面暴露量。「MiiTA 電磁波防護背心」背後雙釦＋前片雙口袋設計，辦公、下廚都順手，現貨三色供應中 #居家好物 #上班族日常",
+        ],
+    },
     "miita_leg_bag": {
         "name": "MiiTA 醫創達 隱藏式腿帶",
         "url": "https://miitamed.com/shop/miita-leg-bag/?utm_source=social_auto&utm_medium=ai_post&utm_campaign=miita_leg_bag",
@@ -161,7 +191,7 @@ PRODUCT_CATALOG = {
 WEEKDAY_SCHEDULE = {
     0: "protective_sale",  # 星期一：隔離衣／防護衣
     1: "heartwear",        # 星期二：遠紅外線熱感衣
-    2: "miita_leg_bag",    # 星期三：隱藏式腿帶
+    2: "emf_vest",         # 星期三：電磁波防護背心
     3: "heartwear",        # 星期四：遠紅外線熱感衣
     4: "unipant",          # 星期五：隱藏式尿袋褲
     5: "miita_leg_bag",    # 星期六：隱藏式腿帶
