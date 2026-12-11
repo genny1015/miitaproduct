@@ -23,30 +23,29 @@ PRODUCT_CATALOG = {
     "ios_app_dev": {
         "name": "MiiTA 智慧健康 App 系列與原生 iOS 開發",
         "url": APP_SERIES_URL,
-        # 聚焦健康醫學、飲食減脂與健康管理 App 畫面（若有新的健康醫學圖可放第一行當首圖）
         "images": [
             "https://miitamed.com/wp-content/uploads/%E6%88%AA%E5%9C%96-2026-11-21-%E4%B8%8B%E5%8D%882.19.01.png",
             "https://miitamed.com/wp-content/uploads/1024x1024bb.png",
             "https://miitamed.com/wp-content/uploads/kidney-icon1.jpeg",
         ],
-        "target_audience": "想輕鬆管理飲食體重的人、診所與衛教團隊、關注日常保健與飲水紀錄的族群",
+        "target_audience": "想輕鬆管理飲食體重的人、診所與衛教團隊、想做輕量 iOS App 的品牌或創業者",
         "search_tags": ["#智慧健康", "#減脂日記", "#健康管理", "#App推薦"],
         "selling_points": [
             "「黑熊減脂」、「熊愛你」iOS App 正式上架 App Store，零廣告、10 秒輕鬆記錄三餐與體重",
-            "結合健康管理與醫學衛教思維打造，介面直覺好讀、不複雜",
+            "介面直覺好讀不複雜，減少傳統健康紀錄軟體的填寫壓力",
             "同時開放診所衛教、研究計畫與健康品牌洽詢輕量 iOS App 客製開發",
         ],
         "angles": [
-            "減脂跟健康管理總是三天就放棄？把「黑熊減脂」放進 iPhone，每天 10 秒記下三餐與體重曲線，點進去就能直接下載",
-            "健康紀錄不該像寫醫學報告一樣壓力山大！「黑熊減脂」與「熊愛你」用可愛直覺的介面陪你養成好代謝",
-            "診所衛教或健康品牌想做一款病友與學員真正願意每天打開的 iOS App，點進來看看我們的智慧健康系列與客製方案",
+            "減脂跟健康紀錄總是三天就放棄？把「黑熊減脂」放進 iPhone，每天 10 秒記下三餐與體重趨勢",
+            "健康管理不該像寫報告一樣讓人有壓力，「黑熊減脂」與「熊愛你」用輕鬆方式陪你養成好習慣",
+            "診所衛教或品牌想做一款學員與病友真正願意天天打開的 iOS App，歡迎了解我們的輕量開發方案",
         ],
-        "role_prompt": "你是一位兼具健康管理專業與親切口吻的台灣數位健康企劃，請為「MiiTA 智慧健康 App 系列」寫一篇簡短、生活化、引導大家點進連結下載體驗的貼文。",
-        "opening_rule": "1. 標題後用 1～2 句健康生活日常痛點開場（例如：飲食減脂、喝水或健康紀錄太繁瑣讓人半途而廢）。",
-        "middle_rule": "2. 簡單帶出 MiiTA「黑熊減脂」、「熊愛你」等 iOS 健康應用零廣告、好上手，最後明確引導大家「點留言區連結就能直接前往下載體驗」。",
+        "role_prompt": "你是一位親切好聊的台灣數位健康企劃，請為「MiiTA 智慧健康 App 系列」寫一篇簡短、生活化、引導大家點進連結下載體驗的貼文。",
+        "opening_rule": "1. 標題後用 1～2 句健康生活日常痛點開場（例如：飲食減脂或健康紀錄太繁瑣讓人半途而廢）。",
+        "middle_rule": "2. 簡單帶出 MiiTA「黑熊減脂」、「熊愛你」等 iOS 健康應用零廣告、好上手，最後自然引導大家點留言區連結去下載或了解。",
         "fallback_copies": [
             "【減脂跟健康紀錄總是三天就放棄？換個可愛無壓力的方式吧 🐻】\n\n介面太複雜真的讓人懶得打開！「黑熊減脂」跟「熊愛你」主打零廣告、10 秒輕鬆記三餐與體重趨勢，陪你無痛養成好習慣。點留言區連結進去就能直接下載體驗 👇 #智慧健康 #減脂日記",
-            "【把健康管理變簡單，每天 10 秒看見身體的小進步 📱】\n\n結合健康管理思維打造的「黑熊減脂」與「熊愛你」iOS App 已經正式上架，清爽好讀零負擔；診所衛教或健康品牌也歡迎洽詢專屬 App 開發。點留言區連結直接下載試用看看 👇 #健康管理 #App推薦",
+            "【把健康管理變簡單，每天 10 秒看見身體的小進步 📱】\n\n「黑熊減脂」與「熊愛你」iOS App 已經正式上架，清爽好讀零負擔；診所衛教或健康品牌也歡迎洽詢專屬 App 開發。點留言區連結直接下載試用看看 👇 #健康管理 #App推薦",
         ],
     },
     "protective_sale": {
@@ -58,7 +57,7 @@ PRODUCT_CATALOG = {
         "target_audience": "醫院陪病家屬、長照探視者、長途搭機旅客、診所採購",
         "search_tags": ["#陪病日常", "#出國必備", "#居家照護"],
         "selling_points": [
-            "輕量高透氣防潑水不織布，久穿不悶汗",
+            "輕量高透氣防潑水不織布，久穿不悶熱",
             "單件獨立包裝好攜帶，個人備用或單位採購皆宜",
         ],
         "angles": [
@@ -195,15 +194,15 @@ PRODUCT_CATALOG = {
     },
 }
 
-# ================= 3. 每天排程都包含 App（每天 2 項輪替，App 天天在列） =================
+# ================= 3. 避免廣告疲乏輪播表（7 款商品輪流主推，App 每週 2 天專篇輪值） =================
 WEEKDAY_SCHEDULE = {
-    0: ["ios_app_dev", "protective_sale"],   # 星期一
-    1: ["ios_app_dev", "heartwear"],         # 星期二
-    2: ["ios_app_dev", "emf_vest"],          # 星期三
-    3: ["ios_app_dev", "unipant"],           # 星期四
-    4: ["ios_app_dev", "miita_leg_bag"],     # 星期五
-    5: ["ios_app_dev", "heartwear"],         # 星期六
-    6: ["ios_app_dev", "scs_304_2"],         # 星期日
+    0: ["protective_sale", "unipant"],          # 星期一：隔離衣 / 尿袋褲
+    1: ["ios_app_dev", "heartwear"],            # 星期二：智慧健康 App / 熱感衣
+    2: ["emf_vest", "miita_leg_bag"],           # 星期三：電磁波背心 / 腿帶
+    3: ["unipant", "scs_304_2"],                # 星期四：尿袋褲 / 純鈦杯測匙
+    4: ["miita_leg_bag", "protective_sale"],    # 星期五：腿帶 / 隔離衣
+    5: ["ios_app_dev", "emf_vest"],             # 星期六：智慧健康 App / 電磁波背心
+    6: ["scs_304_2", "heartwear"],              # 星期日：純鈦杯測匙 / 熱感衣
 }
 
 STABLE_MODELS = ["gemini-2.5-flash", "gemini-2.5-flash-lite"]
@@ -275,7 +274,7 @@ def get_today_product() -> dict:
     return product
 
 
-# ================= 4. 生成「簡短吸睛標題 ＋ 輕量生活文 ＋ 強引導下載」 =================
+# ================= 4. 生成「簡短吸睛標題 ＋ 輕量生活文 ＋ 自然引導」 =================
 def generate_promo_copy(product: dict) -> tuple[str, str]:
     now_tw = datetime.now(ZoneInfo("Asia/Taipei"))
     _, iso_week, iso_weekday = now_tw.isocalendar()
@@ -300,11 +299,11 @@ def generate_promo_copy(product: dict) -> tuple[str, str]:
 {points_text}
 
 【撰寫規則（請嚴格遵守，務必簡短有力）】：
-0. **第一行必須是吸睛短標題**：用全形方括號包起來，例如【減脂紀錄總是三天就放棄？換個可愛方式吧 🐻】，空一行後寫正文。
+0. **第一行必須是吸睛短標題**：用全形方括號包起來，例如【躲進被窩腳底還是像冰棒？】，空一行後寫正文。
 {product["opening_rule"]}
 {product["middle_rule"]}
-3. **文字要簡單好讀、節奏明快**：不要寫長篇大論，用 2～3 句口語短句把亮點講清楚就好；若熱搜有相關的生活／健康／科技話題可自然帶入，無關則直接切入健康生活共鳴。
-4. **強引導點擊與下載**：文末用一句親切的話引導大家點擊第一則留言連結去「直接下載體驗或了解詳情」（不要在主貼文放網址）。
+3. **文字要簡單好讀、節奏明快**：不要寫長篇大論，用 2～3 句口語短句把亮點講清楚就好；若熱搜有相關的生活／健康／科技話題可自然帶入，無關則直接切入生活共鳴，不要硬湊或像硬廣。
+4. **自然引導點擊**：文末用一句親切的話引導大家點第一則留言連結去了解或下載體驗（不要在主貼文放網址）。
 5. 從【{tags_text}】挑 2 個標籤放最後。含標題總字數控制在 **85～130 個繁體中文字**，直接輸出貼文內容，不要前言。
 """
     if product["url"] == APP_SERIES_URL:
@@ -312,7 +311,7 @@ def generate_promo_copy(product: dict) -> tuple[str, str]:
     else:
         reply_text = (
             f"👉 點這裡看「{product['name']}」完整介紹與優惠：\n{product['url']}\n\n"
-            f"📱 想下載 MiiTA 智慧健康 App（黑熊減脂、熊愛你）點這裡：\n{APP_SERIES_URL}"
+            f"📱 順便逛逛 MiiTA 智慧健康 App 家族：\n{APP_SERIES_URL}"
         )
 
     for model in STABLE_MODELS:
@@ -555,7 +554,7 @@ if __name__ == "__main__":
         errors.append(str(e))
 
     try:
-        ig_caption = f"{main_text}\n\n👉 點擊主頁簡介連結直接下載 App 或逛逛智慧健康全系列，客製 App 開發也歡迎私訊！"
+        ig_caption = f"{main_text}\n\n👉 點擊主頁簡介連結了解詳情或下載體驗，歡迎逛逛！"
         post_to_ig(ig_caption, image_urls)
     except Exception as e:
         print(e, flush=True)
